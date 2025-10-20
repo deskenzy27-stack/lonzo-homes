@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>lonzo homes</title>
+    <link rel="icon"type="image/png" href="img/lomj.png">
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  </head>
+  <style>
+    .container-nav2 {
+      background-color: #2A5C8D;
+      color: white;
+      align-items: center;
+      padding: 10px;
+      width: 100%;
+      justify-content: space-around;
+    }
+
+    .carousel {
+      position: relative;
+    }
+
+    .carousel-inner {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .carousel-item {
+      position: relative;
+      display: none;
+      width: 100%;
+    }
+
+    .carousel-item.active {
+      display: block;
+    }
+
+    .carousel-caption {
+      position: absolute;
+      right: 15%;
+      bottom: 1.25rem;
+      left: 15%;
+      padding-top: 1.25rem;
+      padding-bottom: 1.25rem;
+      color: #fff;
+      text-align: center;
+    }
+
+    .carousel-indicators {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      padding: 0;
+      margin-right: 15%;
+      margin-bottom: 1rem;
+      margin-left: 15%;
+      list-style: none;
+    }
+
+    .carousel-indicators {
+      box-sizing: content-box;
+      flex: 0 1 auto;
+      width: 30px;
+      height: 3px;
+      padding: 0;
+      margin-right: 3px;
+      margin-left: 3px;
+      cursor: pointer;
+      background-color: #fff;
+      border: 0;
+    }
+
+    .carousel-indicators .active {
+      opacity: 1;
+    }
+    .carousel-control-next {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 15%;
+      padding: 0;
+      color: #fff;
+      text-align: center;
+      background: none;
+      border: 0;
+    }
+    .carousel-control-next:focus {
+      color: #fff;
+      text-decoration: none;
+      outline: 0;
+      opacity: 0.9;
+    }
+    .carousel-control-next-icon {
+      display: inline-block;
+      width: 2rem;
+      height: 2rem;
+      background-repeat: no-repeat;
+      background-position: 50%;
+      background-size: 100%;
+    }
+
+    .carousel-item img {
+      height: 100vh;
+      object-fit: cover;
+    }
+
+    .carousel-caption h5 {
+      font-size: 30px;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      margin-top: 20px;
+    }
+
+    .carousel-caption p {
+      font-size: 25px;
+      margin-bottom: 1.5rem;
+    }
+
+    .carousel-item::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 1;
+    }
+
+    .carousel-caption {
+      z-index: 2;
+    }
+    .section-heading {
+      font-size: 28px;
+      font-weight: 700;
+      color: #000033;
+      text-align: center;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .property-card {
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      background-color: #fff;
+      position: relative;
+    }
+
+    .property-card:hover {
+      transform: translateY(-5px);
+    }
+    .property-image img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 2px solid #dbddee;
+    }
+    .price-tag {
+      position: absolute;
+      bottom: 10px;
+      left: 25%;
+      border-radius: 6px;
+      transform: translateX(-50%);
+      background-color:#2A5C8D;
+      color: #fff;
+      padding: 6px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 10;
+    }
+    .card-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #000033;
+      margin: 10px 15px 5px;
+    }
+    .card-location {
+      font-size: 14px;
+      color: #666;
+      margin: 0 15px 15px;
+    }
+    .view-btn {
+      background-color:#2A5C8D;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 86px;
+      font-size: 14px;
+      font-weight: 100%;
+      color: #fff;
+      margin: 0 0 15px 15px;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .sale-btn {
+      background-color:#2A5C8D;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 18px;
+      font-size: 14px;
+      font-weight: 100%;
+      color: #fff;
+      margin: 0 0 15px 15px;
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .view-btn:hover {
+      background-color:#2A5C8D;
+    }
+    .pricetag {
+      margin-right: 2%;
+    }
+    .but-btn {
+      background-color:#2A5C8D;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 86px;
+      font-size: 20px;
+      font-weight: 100%;
+      color: #fff;
+      margin: 0 0 15px 15px;
+      display: inline-block;
+      text-decoration: none;
+      margin-left: 35%;
+      margin-top: 10%;
+      height: 60px;
+      border-radius: 5px;
+    }
+    .hero {
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+        url(https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80)
+          center/cover;
+      color: white;
+      text-align: center;
+      padding: 6rem 2rem;
+      margin-bottom: 3rem;
+    }
+    section {
+      width: 100%;
+      margin: 3rem auto;
+      padding: 2rem;
+      background: white;
+    }
+
+    
+    
+    footer {
+            background-color:#141418;
+            color: #fff;
+            padding: 40px 0 20px;
+        }
+        footer h5 {
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+        footer a:hover {
+            color: #ddd;
+        }
+        .sub {
+            background-color: white;
+            color:black;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            width: 100%;
+        }
+        .sub:hover {
+            background-color: #0b5ed7;
+        }
+        footer .form-control {
+            background-color: white;
+            border: 1px solid #666;
+            color:black;
+        }
+        footer .form-control::placeholder {
+            color: black;
+        }
+    
+  
+  </style>
+  <body>
+    <div class="container-nav2">
+      <div class="content">
+        <p style="margin-left: 15%">
+          <i class="bi bi-flag-fill"></i>Call Us Now 0800000001111
+          <i class="bi bi-send-fill"></i>Our Location: lonzo
+          Street Maitama, Abuja <i class="bi bi-send-fill"></i>Connect with Us:
+          @lonzo.com
+        </p>
+      </div>
+    </div>
+    <style>
+        .custom-navbar {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 10px 0;
+        }
+        
+        .navbar-brand img {
+            height: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link {
+            color: #333 !important;
+            font-weight: 500;
+            font-size: 16px;
+            padding: 8px 15px !important;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: #040c44 !important;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background-color: #040c44;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .nav-link:hover::after {
+            width: 70%;
+        }
+        
+        .custom-cta {
+            background-color: #2A5C8D !important;
+            color: white !important;
+            border-radius: 4px;
+            padding: 10px 20px !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        
+        .custom-cta:hover {
+            background-color: #2A5C8D !important;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-toggler {
+            border: none;
+            padding: 5px 10px;
+        }
+        
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+        
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                margin-top: 15px;
+            }
+            
+            .nav-link {
+                padding: 10px 0 !important;
+            }
+            
+            .custom-cta {
+                margin-top: 15px;
+                display: inline-block;
+            }
+        }
+    </style>
+    <nav class="navbar navbar-expand-lg custom-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img style="height:20%;" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUCAMAAABC4vDmAAAAqFBMVEX///8AcbxmZmYAZrgAb7sAabkAbbqhvN1fX19aWlpjY2MAYbYAa7m4uLi+0ugAY7fz9/sAXbSwsLDHx8fa2tqYmJi+vr709PSQkJDY5PFtbW1SUlJ6enrU1NSqqqrq8Pfn5+fO3O1IgcKIiIhJSUkrd76hoaGtxuJMiMWUtNl7o9Fhlctljcjk4NqXs93FwbwwMC90ls3N1d+6xtKIqM89PT2judMAVrIp8kS+AAAG1UlEQVR4nO2ZCXOqSBeGQbpBpFmUzUbZg2yJ+W7GO/f//7M5DSYRwYwmVjJfVT8VS9LS8Hq2Po2CwOFwOBwOh8PhcDgcDofD4XA4HA6Hw+H8P5PSn1Ywhi6LJv5pEWdYoiITrf1vWeuxfCo1kZDH/5Cs/f75f8+lKYrysjCsn1bTY7Th3N08NZIIsqRM+Wk9DProqKGw+u20BFSJSDKVn/fiLxp48BYFiSiLHdKPp2JDt153sAviAvWqEFk26S0Xse5b54zSXR0PXZdqR1WiiOXHa2XFZZshdEfbUiVimnyf/bOOSvwqSkSylv17KtKyEZcSQYhUd9NkKfYOJLnuKk+YKq82xXdknJUDWUNrWEaTFSCIfQNEi/JeosoQNAlbdb1SN0xVHjb4RJWITHKSivW7Q2m5zzQTLHR0duOn0p3Cynhhmuz5Yr2az102snYeiTgAv6ViirvbWp2FMJZPT4IMLrO7aKIvEXvTO1GLdTfmJsWZKoSXh85EtUaF2NhX5ruFjpDGdoOnfXMHTTHVu/jWVTVfwasb9KO0GN7xLRUVjVJMBhZ6FZXmQqImV+frB1Cv0ySEu8gLd7u+Wgm+bmgjVbAqVmVt0lQbKwJN1TNMtgOafbkuxGHSH3hB4OrwOo77YYmn7kxEQumkKCl12deLcvrrq6Kco6ZhTDFVyX7y3uiCKLkNeyvnUfnFupD4r0fnoqCUtmTi5mApw5wYxobL5sD1tl79pbDy3zSNRQl+nE2pQmk1EeWoCEMhnNkLD4Ldrj+lxhotHfpGzaPNJh+cVUzcXsymBs1SF/xgY8/noeAsXj7Tjnl/tftymCSJbYcOvAaDFI9TUJzShLIXJgZEqTpLGnp7YU/y/KARLFV1Sj9ebQ1pQtUEpH6GpNnO7GDWtWX57Q31zrZ1Vo6JpIlVo3wUlrV0lSiNZbHvOOyPTdvubjVVAoGz+7sPYiQTkFY05aVvdrhGlVQ/wamO+mBvNjqb5QerG0soa1B8tz2JDYS19tLZ1VQRHYLEl4SJmqn2Qu2rVfIQXrrgJHa3ACfe0ATaxYSpJsvVKaRhmgaiBOchuUXU1hds2xee92eOuRQF9LUbQLKMJVNbdmimROTjB8t+qjPf2GrvPoHtQfwLF5xgFwrqdv3bF7xskFnkYidEOwdiU6x+Hco07qLPokbZ/MqwBEFAjq5P9ChZrZzXaevgak0Q5ckmdx8cIfl7uIaZF+twqRFJbibKR0yVSsOmMTnLD6JrRa1BTR6ttgnMOlvcyPTFAeVwuWxYyuHCJ/5mdeGTM0JYNpPF2lWZldNh7ygX113jarwrU5CtbckGYqpz/VlpxFe0slZMU6NU6kMDHGqlNI5RNiVqvbsm2D2WG/460rvNlCCg4UKGLzqQERtK+5hloixJEsaEEIyxJBGxyNr6C89p/PxswBhGFTKn63BslIdKWnZVAJ2vhghqBTaXRWN8bnu1S85HzmN9VNituIS9lPxelC4hY1xUyu39eeKOhmJzeC/ptC5Q8Je87Le/14BkaXmzru1EitaSPOBYnXsDEXwUBMW8j6EeOL5kOIKL9pZu2LeT8aBlnMH2mnVTdA8sRIQIW1ikompZrtUKo94fmrYSNc2E7d9YGyJadbHp+AywerQQQZiAZTAWC5ZYbGUZt88W1AbjUBUinuhOZVx8IromgIQ/VGhpwvZX0pYFNH+gRmB7Lcf29NVu564ZrruLVrr9ujWzaLkvNDxyJjJF5QvWsuKYQsIXiJimCcbJqqaklgW7JceL8iCYzRaLuTpnLAD2rsLRLAh2Xr9Ds+I6Q6OuCxH5M04EXyn7pi20P3+Wyz84aw+lQcE4T7YerbezzUZVFwNmA0DqBnbVvcnSmphja2UfFuNeBMQBmIWClkOTscBBYJisamvFYLZJktBzt4uFqqqgB5iDjCAItkeY1WBwvjgVNl8EXqfLKotRdMm4+qCgMh/BklVC6rAla68oZWkYKaUx+Okp9FY7Zprfv38/zINtvnZ3u5XuwYYrdJLEP25ZfYiu0GYuBRuemG2hzl27lyWPGnpCLvUQl4AQ1ldRtFrpoKC7/7UTwaIzdf6maz4PbDbXOpDzXSEE27/78G449hoM9mauTf/MOy1GxkJm862/qtj5Yv4eXkHXPR3G+1dC7vZ89irC9ebdWmr3hKocPylC0vcaS3By9SS2WMSn8vhxA0Z3eOp4C9HmpESwLtKYWnnIN/8wFp6ULpW1R+nU0xqz+t4foOz36jBT2cZqIq4g3ovvdaHTLwEdD0xVrUljzD+3VtKvYesnsAFlkvrnf9nkcDgcDofD4XA4HA6Hw+FwOBwOh8PhcKb5B3v9kqYGYQw7AAAAAElFTkSuQmCC" alt="Logo">
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+          
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">HOME</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">ABOUT</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">PROPERTIES</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">INVESTMENT</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">BLOG</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">CONTACT</a>
+                    </li>
+                </ul>
+                
+                <a href="#" class="btn custom-cta">CHECK OUT OUR PROPERTIES</a>
+            </div>
+        </div>
+    </nav>
+
+    <div id="carouselExampleCaptions" class="carousel slide">
+      <div class="carousel-indicators">
+        <button
+          type="button"
+          data-bs-target="#carouselExampleCaptions"
+          data-bs-slide-to="0"
+          class="active"
+          aria-current="true"
+          aria-label="Slide 1"
+        ></button>
+        <button
+          type="button"
+          data-bs-target="#carouselExampleCaptions"
+          data-bs-slide-to="1"
+          aria-label="Slide 2"
+        ></button>
+        <button
+          type="button"
+          data-bs-target="#carouselExampleCaptions"
+          data-bs-slide-to="2"
+          aria-label="Slide 3"
+        ></button>
+      </div>
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img
+            src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80"
+            class="d-block w-100"
+            alt="..."
+          />
+          <div class="carousel-caption d-none d-md-block">
+            <h5>YOUR DREAM PROPERTY</h5>
+            <p style="font-size: 50px">Our Dedicated Priority</p>
+            <p>
+              Discover the perfect home with ease and confidence. At lonzo Homes,
+              we connect you to properties that match your lifestyle and
+              aspirations, bringing expertise and commitment to every step of
+              your journey.
+            </p>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img
+            src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80"
+            class="d-block w-100"
+            alt="..."
+          />
+          <div class="carousel-caption d-none d-md-block">
+            <h5>FIND YOUR PERFECT SPACE</h5>
+            <p style="font-size: 50px">With Us, It’s Personal</p>
+            <p>
+              From cozy apartments to expansive estates, we bring you the finest
+              properties and a personalized approach. Your search starts here,
+              and together, we’ll make your dream home a reality.
+            </p>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img
+            src="https://images.unsplash.com/photo-1484154218962-a197022b5858?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80"
+            class="d-block w-100"
+            alt="..."
+          />
+          <div class="carousel-caption d-none d-md-block">
+            <h5>YOUR NEXT CHAPTER</h5>
+            <p style="font-size: 50px">Begins With Us</p>
+            <p>
+              We provide more than listings—we offer a pathway to your new home.
+              Our team is dedicated to understanding your needs and guiding you
+              every step of the way toward finding the ideal property.
+            </p>
+          </div>
+        </div>
+      </div>
+      <button
+        class="carousel-control-prev"
+        type="button"
+        data-bs-target="#carouselExampleCaptions"
+        data-bs-slide="prev"
+      >
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button
+        class="carousel-control-next"
+        type="button"
+        data-bs-target="#carouselExampleCaptions"
+        data-bs-slide="next"
+      >
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+    <div class="container">
+      <h6 style="padding: 60px; font-size: 40px; text-align: center">
+        Explore Our Categories
+      </h6>
+    </div>
+    <div class="container">
+      <div class="row">
+        <div data-aos="fade-up" class="col-6 col-sm-6 col-md-6 col-lg-3">
+          <img
+            style="width: 20vh; margin-left: 20%"
+            src="https://atushomes.com/assets/img/land.jpg"
+            alt=""
+          />
+  
+        </div>
+        <div data-aos="fade-up" class="col-6 col-sm-6 col-md-6 col-lg-3">
+          <img
+            style="width: 20vh; margin-left: 20%"
+            src="https://atushomes.com/assets/img/residential%20home.jpg"
+            alt=""
+          />
+        </div>
+        <div data-aos="fade-up" class="col-6 col-sm-6 col-md-6 col-lg-3">
+          <img
+            style="width: 20vh; margin-left: 20%"
+            src="https://atushomes.com/assets/img/commercial%20building.jpg"
+            alt=""
+          />
+        </div>
+        <div data-aos="fade-up" class="col-6 col-sm-6 col-md-6 col-lg-3">
+          <img
+            style="width: 20vh; margin-left: 20%"
+            src="https://atushomes.com/assets/img/industrial%20building.jpg"
+            alt=""
+          />
+        </div>
+      </div>
+    </div>
+    <section
+      style="background-color: rgb(252, 250, 250); height: 100%"
+      class="featured-properties-section py-5"
+    >
+      <div class="container">
+        <p style="text-align: center; font-size: 30px">our project</p>
+        <h1 class="section-heading text-center mb-5">Featured Properties</h1>
+        <div class="row g-4">
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card property-card h-100">
+              <div class="property-image position-relative">
+                <img
+                  style="width: 100%"
+                  src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80"
+                  class="card-img-top"
+                  alt="Property 1"
+                />
+                <span class="price-tag">₦120,000,000</span>
+              </div>
+              <div data-aos="fade-up" class="card-body">
+                <h5 class="card-title">Modern Studio Apartment</h5>
+                <p class="card-location text-muted">Downtown District</p>
+                <a href="" class="btn sale-btn">Sale</a><br>
+                <i style="margin-left: 20px;"><img src="img/icons8-bed-32.png" alt="">4</i>
+                <i><img src="img/icons8-shower-32.png" alt="">5</i>
+                <i style="margin-left: 20px;"> <img src="img/icons8-door-30.png" alt="">600.00</i>
+                <a href="#" class="btn view-btn">View Details</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card property-card h-100">
+              <div data-aos="fade-up" class="property-image position-relative">
+                <img
+                  style="width: 100%"
+                  src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80"
+                  class="card-img-top"
+                  alt="Property 2"
+                />
+                <span class="price-tag">₦85,000,000</span>
+              </div>
+              <div class="card-body">
+                <h5 class="card-title">Luxury Apartment</h5>
+                <p class="card-location text-muted">Abuja, Nigeria</p>
+                <a href="" class="btn sale-btn">Sale</a><br>
+                <i style="margin-left: 20px;"><img src="img/icons8-bed-32.png" alt="">4</i>
+                <i><img src="img/icons8-shower-32.png" alt="">5</i>
+                <i style="margin-left: 20px;"><img src="img/icons8-door-30.png" alt="">600.00</i>
+                <a href="#" class="btn view-btn">View Details</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card property-card h-100">
+              <div data-aos="fade-up" class="property-image position-relative">
+                <img
+                  style="width: 100%"
+                  src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80"
+                  class="card-img-top"
+                  alt="Property 3"
+                />
+                <span class="price-tag">₦200,000,000</span>
+              </div>
+              <div data-aos="fade-up" class="card-body">
+                <h5 class="card-title">Commercial Space</h5>
+                <p class="card-location text-muted">Port Harcourt, Nigeria</p>
+                <a href="" class="btn sale-btn">Sale</a><br>
+                <i style="margin-left: 20px;"><img src="img/icons8-bed-32.png" alt="">4</i>
+                <i><img src="img/icons8-shower-32.png" alt="">5</i>
+                <i style="margin-left: 20px;"><img src="img/icons8-door-30.png" alt="">600.00</i>
+              
+                <a href="#" class="btn view-btn">View Details</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card property-card h-100">
+              <div data-aos="fade-up" class="property-image position-relative">
+                <img
+                  style="width: 100%"
+                  src="https://images.unsplash.com/photo-1560185127-6ed189bf02f4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80"
+                  class="card-img-top"
+                  alt="Property 4"
+                />
+                <span class="price-tag">₦150,000,000</span>
+              </div>
+              <div data-aos="fade-up" class="card-body">
+                <h5 class="card-title">Industrial Warehouse</h5>
+                <p class="card-location text-muted">Ibadan, Nigeria</p>
+                <a href="" class="btn sale-btn">Sale</a><br> 
+                <i style="margin-left: 20px;"><img src="img/icons8-bed-32.png" alt="">4</i>
+                <i><img src="img/icons8-shower-32.png" alt="">5</i>
+                <i style="margin-left: 20px;"><img src="img/icons8-door-30.png" alt="">600.00</i>
+                <a href="#" class="btn view-btn">View Details</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="container">
+        <a href="#" class="btn but-btn">view all properties</a>
+      </div>
+    </section>
+    <section id="home" class="hero">
+      <h1>Luxury Apartment Living</h1>
+     <p  data-aos="fade-up">Experience the perfect blend of comfort, style, and convenience <br> in our premium apartment community.
+With thoughtfully designed spaces, <br> state-of-the-art amenities, and prime locations,
+we offer an <br> unparalleled urban living experience.
+
+</p>
+    </section>
+    <section class="section py-5">
+      <div class="container">
+        <div class="row">
+          <div data-aos="fade-up" class="col-md-4">
+            <img
+              class="img-fluid rounded shadow-sm"
+              style="height: 100%"  
+              src="https://atushomes.com/assets/img/blogs.jpg"
+              alt="Atus Homes"
+            />
+          </div>
+
+          <div class="col-md-8">
+            <p>ABOUT OUR COMMUNITY</p>
+            <h1 class="fw-bold mb-3">Premium Apartment Living Experience</h1>
+            <p class="text-muted">
+              Our apartment community is designed for those who appreciate quality, comfort, and convenience. Each residence features high-end finishes, modern appliances, and thoughtful layouts that maximize space and functionality. Beyond your apartment door, you'll discover a vibrant community with amenities that enhance your lifestyle.
+            </p>
+
+            <div style="padding-bottom: 8px" class="container text-center">
+              <div class="row">
+                <div style="font-size: 40px" class="col">
+                  5
+                  <p style="font-size: 20px">Years of Experience</p>
+                </div>
+                <div style="font-size: 40px" class="col">
+                  150k+
+                  <p style="font-size: 20px">Total Properties</p>
+                </div>
+                <div style="font-size: 40px" class="col">
+                  100
+                  <p style="font-size: 20px">Qualified Realtors</p>
+                </div>
+              </div>
+            </div>
+            <div data-aos="fade-up" class="col-md-12 text-center">
+              <img
+                class="img-fluid rounded shadow-sm"
+                style="height: 100%"
+                src="https://images.unsplash.com/photo-1560185007-cde436f6a4d0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80"
+                alt="Luxury Homes"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="container">
+      <p>MEET OUR TEAM</p>
+      <h5>Property Management</h5>
+      <p>
+      Our dedicated team is committed to providing exceptional service and maintaining the <br> highest standards for our community.
+We're here to ensure <br> your apartment living experience is seamless and enjoyable.
+      </p>
+    </div>
+    <div style="padding: 30px;" class="container">
+      <div class="card" style="width: 18rem">
+        <img
+          src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+          class="card-img-top"
+          alt="..."
+        />
+        <div style="background-color: #000b64; color: white" class="card-body">
+          <h5 style="color: white" class="card-title">MD/CEO</h5>
+          <p class="card-text">Michael Chen</p>
+          <a
+            href="#"
+            style="
+              background-color: white;
+              color: black;
+              border: 2px solid white;
+              padding: 12px;
+              border-radius: 6px;
+            "
+            class="btn btn-primary"
+            >Go somewhere</a
+          >
+        </div>
+      </div>
+    </div>
+ 
+    <section class="py-5">
+      <div class="container">
+        <h4 class="text-center mb-5">CUSTOMER'S FEEDBACK</h4>
+        <div class="row">
+          <div class="col-md-4 mb-4">
+            <div class="card testimonial-card h-100">
+              <div class="card-body">
+                <p class="card-text">"I had an amazing experience! The team helped me find my dream home in Lagos, and I couldn't be happier with the service."</p>
+              </div>
+            </div>
+          </div>
+  
+          <div class="col-md-4 mb-4">
+            <div class="card testimonial-card h-100">
+              <div class="card-body">
+                <p class="card-text">"Their personalized service made all the difference. I felt supported throughout the entire process of buying my first home."</p>
+              </div>
+            </div>
+          </div>
+    
+          <div class="col-md-4 mb-4">
+            <div class="card testimonial-card h-100">
+              <div class="card-body">
+                <p class="card-text">"I highly recommend their services! They helped me navigate the market and find the best property within my budget."</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5 bg-light">
+      <div class="container">
+        <h2 class="text-center mb-5">Apartment Living Insights</h2>
+        <div class="row">
+          <div class="col-md-4">
+            <div data-aos="fade-up"class="card blog-card h-100vh">
+              <img src="https://images.unsplash.com/photo-1560185127-6ed189bf02f4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" class="card-img-top" alt="Blog Post">
+              <div class="card-body">
+                <p class="text-muted small">Community Living • October 25, 2025</p>
+                <h5 class="card-title">The Benefits of Apartment Community Living</h5>
+                <p class="card-text">From built-in amenities to social opportunities, apartment community living offers numerous advantages. Explore how this lifestyle can enhance your daily routine and provide connections with like-minded neighbors.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div data-aos="fade-up" class="card blog-card h-100">
+              <img src="https://images.unsplash.com/photo-1560185007-cde436f6a4d0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" class="card-img-top" alt="Blog Post">
+              <div class="card-body">
+                <p class="text-muted small">Sustainable Living • October 12, 2024</p>
+                <h5 class="card-title">Eco-Friendly Practices for Apartment Dwellers</h5>
+                <p class="card-text">Learn how to reduce your environmental footprint while living in an apartment. From energy-efficient habits to sustainable purchasing choices, discover practical tips for greener urban living.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div data-aos="fade-up" class="card blog-card h-100">
+              <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" class="card-img-top" alt="Blog Post">
+              <div class="card-body">
+                <p class="text-muted small">Apartment Living • November 7, 2025</p>
+                <h5 class="card-title">Maximizing Small Spaces: Decor Tips for Apartments</h5>
+                <p class="card-text">Living in an apartment doesn't mean sacrificing style. Discover creative ways to make the most of your space with smart furniture choices, storage solutions, and decor ideas that enhance both function and aesthetics.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="container">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3939.0738176520767!2d7.321326474782139!3d9.147805990918325!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x104dd8ef6c96cc33%3A0xe3f9f5fb68fa8267!2sGateway%20Computers%2C%20Abuja!5e0!3m2!1sen!2sng!4v1760647932448!5m2!1sen!2sng" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+    </div>
+   
+         <footer>
+           <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>About Us</h5>
+                    <p>We provide exceptional apartment living experiences with  <br>premium amenities, thoughtful designs, and outstanding service. Our communities  <br>are designed to enhance your lifestyle and create lasting connections.</p>
+                </div>
+                
+           
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Company</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="/about.php" class="text-light text-decoration-none">About Us</a></li>
+                        <li class="mb-2"><a href="/projects.php" class="text-light text-decoration-none">Projects</a></li>
+                        <li class="mb-2"><a href="/blogs.php" class="text-light text-decoration-none">Blog</a></li>
+                        <li class="mb-2"><a href="/contact.php" class="text-light text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+        
+            
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-light text-decoration-none">T&C</a></li>
+                        <li class="mb-2"><a href="#" class="text-light text-decoration-none">User's Guide</a></li>
+                        <li class="mb-2"><a href="#" class="text-light text-decoration-none">Support Center</a></li>
+                    </ul>
+                </div>
+                
+            
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Have a Question?</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i>16, Ekoro Oruro, River Street, Maitama, Abuja</li>
+                        <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i>33 Abike Sulieman, Lekki Phase 1, Lagos</li>
+                        <li class="mb-2"><i class="fas fa-phone me-2"></i>+234 701 062 4445</li>
+                        <li class="mb-2"><i class="fas fa-envelope me-2"></i><a href="mailto:info@atushomes.com" class="text-light text-decoration-none">info@lonzo</a></li>
+                    </ul>
+                </div>
+                
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Subscribe</h5>
+                    <form action="/subscribe" method="post">
+                        <div class="mb-3">
+                            <input type="email" class="form-control" name="email" placeholder="Your email" required>
+                        </div>
+                        <button type="submit" class="sub">Subscribe</button>
+                    </form>
+                    <div class="mt-3">
+                        <h6>Follow Us</h6>
+                        <a href="https://facebook.com/atushomes" class="text-light me-3" aria-label="Facebook"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="https://instagram.com/atushomes" class="text-light me-3" aria-label="Instagram"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="https://twitter.com/atushomes" class="text-light" aria-label="Twitter"><i class="fab fa-twitter fa-lg"></i></a>
+                    </div>
+                </div>
+              
+
+                </div>
+
+           </footer>
+
+
+
+
+
+
+         
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init();
+    </script>
+  </body>
+</html>
